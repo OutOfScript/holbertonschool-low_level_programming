@@ -1,20 +1,24 @@
-#include "lists.h"
+#ifndef LISTS_H
+#define LISTS_H
+
+#include <stddef.h>
 
 /**
- * list_len - returns the number of elements in a linked list_t list
- * @h: pointer to the head node of the list
+ * struct list_s - singly linked list
+ * @str: malloc'ed string
+ * @len: length of the string
+ * @next: points to the next node
  *
- * Return: number of nodes in the list
+ * Description: singly linked list node structure
  */
-size_t list_len(const list_t *h)
+typedef struct list_s
 {
-	size_t count = 0;
+	char *str;
+	unsigned int len;
+	struct list_s *next;
+} list_t;
 
-	while (h != NULL)
-	{
-		count++;
-		h = h->next;
-	}
+size_t print_list(const list_t *h);
+size_t list_len(const list_t *h);
 
-	return (count);
-}
+#endif
