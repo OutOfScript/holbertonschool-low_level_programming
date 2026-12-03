@@ -26,7 +26,10 @@ list_t *add_node_end(list_t **head, const char *str)
 		return (NULL);
 	}
 
-	new_node->len = strlen(str);
+	new_node->len = 0;
+	while (str[new_node->len] != '\0')
+		new_node->len++;
+
 	new_node->next = NULL;
 
 	if (*head == NULL)
